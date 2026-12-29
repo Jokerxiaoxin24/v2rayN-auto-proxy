@@ -166,5 +166,5 @@ Start-ScheduledTask -TaskPath $TaskFolder -TaskName 'bubble'
 
 Say ''
 Say "装好了（v$AppVersion）！右下角会出现气泡，几秒后弹出`"代理已就绪`"的通知。" Green
-Say '  · 想换头像：把一张图片命名为 avatar.png（或 avatar.jpg）放进这个文件夹'
+Say '  · 已内置咲夜头像，想自定义可在安装目录放入 avatar.png、avatar.jpg 或 avatar.jpeg'
 Say '  · 不想用了：用管理员终端运行 uninstall.ps1，会把防火墙和计划任务都恢复原样'

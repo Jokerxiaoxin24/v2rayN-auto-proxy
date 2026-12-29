@@ -2,7 +2,7 @@
 # 别的脚本开头都会 . "$PSScriptRoot\common.ps1"，把这里的变量和函数"贴"进去
 
 # ---- 版本：发新版时改这里（跟 GitHub Releases 上的版本号对应，比如 v1.1.0 就写 1.1.0）----
-$AppVersion = '1.2.0'
+$AppVersion = '1.2.1'
 $RepoSlug   = 'Jokerxiaoxin24/v2rayN-auto-proxy'     # 去哪个 GitHub 仓库查新版本
 
 # ---- 名字：计划任务文件夹、防火墙规则组 ----
@@ -86,10 +86,17 @@ function Test-Listening($port) {
     [bool]($listeners | Where-Object { $_.Port -eq $port })
 }
 
-# 头像：文件夹里放一张 avatar.png / avatar.jpg 就会用上，没有也能正常跑
+# 发行包只带 assets 下的默认图，根目录的同名头像始终由用户管理
+function Get-AvatarCandidates([switch]$DefaultOnly) {
+    $names = @('assets\sakuya.png')
+    if (!$DefaultOnly) { $names = @('avatar.png','avatar.jpg','avatar.jpeg') + $names }
+    foreach ($name in $names) {
+        $path = Join-Path $PSScriptRoot $name
+        if ([IO.File]::Exists($path)) { [IO.FileInfo]::new($path) }
+    }
+}
 function Get-AvatarFile {
-    Get-ChildItem $PSScriptRoot -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.BaseName -eq 'avatar' -and $_.Extension -match '^\.(png|jpe?g)$' } | Select-Object -First 1
+    Get-AvatarCandidates | Select-Object -First 1
 }
 
 # 在右下角弹一条 Windows 通知；有头像的话，左边显示圆形头像

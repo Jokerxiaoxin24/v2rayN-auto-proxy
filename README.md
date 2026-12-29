@@ -14,6 +14,8 @@
 
 ## Sakuya 桌面版
 
+气泡、悬停面板和主窗口默认使用咲夜插图，已有自定义头像的用户更新后会继续使用自己的图片
+
 [下载最新版](https://github.com/Jokerxiaoxin24/v2rayN-auto-proxy/releases/latest) · [安装说明](#安装) · [从旧版更新](#更新)
 
 ![Sakuya 桌面版网络概览，使用离线示例数据](docs/desktop.png)
@@ -96,7 +98,7 @@
 更新步骤：
 
 1. 右键气泡 →「查看新版本」（或者直接打开 Releases 页面），下载新版本的 **Source code (zip)**
-2. 解压后**覆盖**到原来的文件夹（你的 `config.ps1`、名单、头像不在压缩包里，不会被覆盖）
+2. 解压后**覆盖**到原来的文件夹（压缩包只带 `assets/sakuya.png`，不会覆盖根目录的自定义头像、配置和名单）
 3. 管理员终端里再运行一次 `install.ps1`。它会沿用之前的设置，不再提问，并且自动重启气泡
 
 单击气泡，进入「外观」页，右下角会显示当前版本
@@ -105,7 +107,8 @@
 
 | 想改什么 | 怎么改 |
 |---|---|
-| 气泡头像 | 把一张图片命名为 `avatar.png`（或 `avatar.jpg`）放进文件夹，下次启动气泡生效；没有头像时显示一个"咲"字 |
+| 自定义头像 | 把图片放在与 `bubble.ps1` 同级的安装目录，按 `avatar.png` → `avatar.jpg` → `avatar.jpeg` 的顺序优先读取，重启气泡生效 |
+| 恢复默认头像 | 将根目录下的自定义头像移走或改名，重启气泡后即显示内置的咲夜，更新时请保留 `assets` 文件夹 |
 | 直连模式要封锁哪些程序 | 编辑 `sensitive-apps.txt`（安装时从 `sensitive-apps.example.txt` 复制出来的，里面有写法说明） |
 | v2rayN 的位置、开机要不要自动开断网保护、要不要检查更新、直连时名单程序要不要走代理 | 编辑 `config.ps1`（安装时生成的），改完重新运行一次 `install.ps1`；也可以 `install.ps1 -Reconfigure` 重新回答安装时的问题 |
 | 大小、主题、不透明度、动效 | 单击气泡，打开「外观」页 |
@@ -164,6 +167,7 @@ v2rayN 开 TUN、改防火墙都需要管理员权限。开机启动项没法"�
 | `bubble.ps1` | 启动与每秒刷新，传入 `-Open` 显示主窗口，`-Preview` 离线演示 |
 | `monitor.ps1` | 网络探测、计数器、掉线判断和更新检测 |
 | `ui/Desktop.xaml`、`ui/Bubble.xaml` | 主窗口、气泡和悬停面板布局 |
+| `assets/sakuya.png` | 内置默认头像，个人图片请放在安装目录根部 |
 | `ui/Styles.xaml`、`ui/theme.ps1` | 控件样式、颜色、头像、钟表和偏好设置 |
 | `ui/state.ps1`、`ui/helpers.ps1` | 把监测状态转成显示文本和颜色 |
 | `ui/chart.ps1`、`ui/events.ps1` | 时停快照、网速曲线和事件记录 |
@@ -177,7 +181,7 @@ v2rayN 开 TUN、改防火墙都需要管理员权限。开机启动项没法"�
 
 ## 开发和验证
 
-桌面版需要把 `bubble.ps1`、`monitor.ps1` 和整个 `ui` 目录一起保留
+桌面版需要把 `bubble.ps1`、`monitor.ps1` 和完整的 `ui`、`assets` 目录一起保留
 
 入口每秒调用 `Update-Network`，用 `Add-Sample` 记下带时间的上下行读数，再用 `Update-Views` 刷新可见界面
 

@@ -9,6 +9,16 @@ function Invoke-UiButton($button) {
 function Flush-Ui {
     [void]$window.Dispatcher.Invoke([action]{},[Windows.Threading.DispatcherPriority]::ApplicationIdle)
 }
+# 自定义图只参与本地显示，公开截图必须可以独立载入内置图
+$bundledPath=Join-Path $root 'assets\sakuya.png'
+$custom=@('avatar.png','avatar.jpg','avatar.jpeg') | ForEach-Object { Join-Path $root $_ } | Where-Object { [IO.File]::Exists($_) } | Select-Object -First 1
+$expected=if ($custom) { $custom } else { $bundledPath }
+Assert-Ui ((Get-AvatarFile).FullName -eq $expected) '头像优先级'
+Set-Portrait -DefaultOnly
+Assert-Ui ($d.Portrait.Source.UriSource.LocalPath -eq $bundledPath -and $d.Monogram.Visibility -eq 'Collapsed') '内置插图'
+Assert-Ui ($b.Avatar.Fill.ImageSource -eq $d.Portrait.Source -and $b.Mini.Fill.ImageSource -eq $main.Icon) '头像和图标一致'
+Set-Portrait
+Assert-Ui ($b.Placeholder.Visibility -eq 'Collapsed' -and $null -ne $d.Portrait.Source) '正常加载或回退到内置头像'
 $main.WindowStartupLocation='Manual'; $main.Top=-10000; $main.Left=-10000
 $window.Top=-10000; $window.Left=-10000; $window.ShowActivated=$false; $main.ShowActivated=$false
 $main.ShowInTaskbar=$false

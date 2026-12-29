@@ -96,15 +96,24 @@ function Add-Marks($canvas,$radius,$brush) {
         $canvas.Children.Add($mark) | Out-Null
     }
 }
-function Set-Portrait {
-    $img = Get-AvatarFile
-    if (!$img) { return }
-    try {
-        $bmp=[Windows.Media.Imaging.BitmapImage]::new()
-        $bmp.BeginInit()
-        $bmp.UriSource=[Uri]$img.FullName
-        $bmp.CacheOption='OnLoad'; $bmp.DecodePixelWidth=850
-        $bmp.EndInit(); $bmp.Freeze()
+function Set-Portrait([switch]$DefaultOnly) {
+    # 生成公开截图时先清空所有个人图片，默认图缺失时也不泄露本地头像
+    $b.Avatar.Fill=$null; $b.Mini.Fill=$null
+    $d.Portrait.Source=$null; $main.Icon=$null; $window.Icon=$null
+    $b.Placeholder.Visibility='Visible'; $d.Monogram.Visibility='Visible'
+    $d.Rim.Visibility='Collapsed'
+    foreach ($img in (Get-AvatarCandidates -DefaultOnly:$DefaultOnly)) {
+        try {
+            $bmp=[Windows.Media.Imaging.BitmapImage]::new()
+            $bmp.BeginInit()
+            $bmp.CreateOptions='IgnoreImageCache'
+            $bmp.UriSource=[Uri]$img.FullName
+            $bmp.CacheOption='OnLoad'; $bmp.DecodePixelWidth=850
+            $bmp.EndInit(); $bmp.Freeze()
+        } catch {
+            Write-Warning "头像 $($img.Name) 无法读取，尝试下一张"
+            continue
+        }
         $face=[Windows.Media.ImageBrush]::new($bmp)
         $face.Stretch='UniformToFill'
         $face.Viewbox=[Windows.Rect]::new(.18,.022,.64,.64)
@@ -114,7 +123,8 @@ function Set-Portrait {
         $d.Portrait.Source=$bmp
         $main.Icon=$bmp; $window.Icon=$bmp
         $b.Placeholder.Visibility='Collapsed'; $d.Monogram.Visibility='Collapsed'
-    } catch { Write-Warning "无法读取头像，使用咲字代替" }
+        return
+    }
 }
 function Set-BubbleSize {
     $side=$look.Size*122.0/86

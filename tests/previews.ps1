@@ -21,14 +21,11 @@ $d.LookTab.IsChecked=$true
 Export-View $main.Content look 988 656 1.5
 $d.LogTab.IsChecked=$true
 Export-View $main.Content log 988 656 1.5
-# 文档使用不带私人头像的默认版本
+# 发布文档只渲染内置图片，永远不要把根目录的个人头像打进截图
 Edit-Preferences Day
-$b.Avatar.Fill=$null
-$b.Placeholder.Visibility='Visible'
-$b.Mini.Fill=$null
-Export-BubbleViews 'public-'
-$d.Portrait.Source=$null
-$d.Monogram.Visibility='Visible'
+Set-Portrait -DefaultOnly
+if (!$d.Portrait.Source) { throw '缺少可用的内置头像，停止生成公开截图' }
 $d.HomeTab.IsChecked=$true
 Update-Desktop
+Export-BubbleViews 'public-'
 Export-View $main.Content public-desktop 988 656
