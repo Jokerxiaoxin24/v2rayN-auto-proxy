@@ -8,3 +8,7 @@ avatar.png
 avatar.jpg
 avatar.jpeg
 *.bak.ps1
+.local/
+appearance.json
+appearance.json.tmp
+preview/

@@ -1,0 +1,263 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Sakuya  ·  v2rayN Auto Proxy" FontFamily="Microsoft YaHei UI" FontSize="13"
+ Width="988" Height="656" WindowStyle="None" ResizeMode="CanMinimize" AllowsTransparency="True" Background="Transparent"
+ WindowStartupLocation="CenterScreen" Foreground="{DynamicResource Ink}" UseLayoutRounding="True">
+ <Viewbox Stretch="Uniform">
+ <Border Margin="14" Background="{DynamicResource Paper}" Width="960" Height="628" CornerRadius="24" x:Name="Sheet">
+  <Border.Effect><DropShadowEffect ShadowDepth="3" BlurRadius="22" Color="#263560" Opacity=".26"/></Border.Effect>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="336"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border CornerRadius="24,0,0,24" x:Name="Cover">
+    <Grid Background="Transparent" x:Name="CoverDrag">
+     <Grid x:Name="Rim" Visibility="Collapsed" Height="328" Margin="0,104,0,0" VerticalAlignment="Top" IsHitTestVisible="False">
+      <Ellipse Width="311" Height="311" Stroke="{DynamicResource Gold}" StrokeThickness="1.2"/>
+      <Ellipse Width="322" Height="322" Stroke="{DynamicResource Gold}" StrokeDashArray="1,6" StrokeThickness="1.2"/>
+      <Path Data="M165,0 L171,6 L165,12 L159,6 Z M165,316 L171,322 L165,328 L159,322 Z" Fill="{DynamicResource Gold}"/>
+     </Grid>
+     <Image x:Name="Portrait" RenderTransformOrigin="0.5,0.5" Stretch="UniformToFill" Width="336" Height="336" VerticalAlignment="Top" Margin="0,100,0,0" RenderOptions.BitmapScalingMode="HighQuality">
+      <Image.OpacityMask>
+       <LinearGradientBrush StartPoint=".5,0" EndPoint=".5,1">
+        <GradientStop Color="#00FFFFFF" Offset="0"/><GradientStop Color="White" Offset=".035"/><GradientStop Color="White" Offset=".99"/><GradientStop Color="#00FFFFFF" Offset="1"/>
+       </LinearGradientBrush>
+      </Image.OpacityMask>
+     </Image>
+     <TextBlock x:Name="Monogram" Text="咲" FontFamily="KaiTi" FontSize="136" HorizontalAlignment="Center" Margin="0,0,0,90" Foreground="{DynamicResource Accent}"/>
+     <Grid VerticalAlignment="Top" Margin="0,20,0,0" Height="75">
+      <StackPanel HorizontalAlignment="Center">
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <Path Data="M0,9 Q8,8 9,0 Q10,8 18,9 Q10,10 9,18 Q8,10 0,9Z" Fill="#DFA554" VerticalAlignment="Center"/>
+        <TextBlock FontFamily="Georgia" FontStyle="Italic" Text="Sakuya" FontSize="36" Margin="15,0,18,0" Foreground="{DynamicResource Title}"/>
+        <Path Data="M0,9 Q8,8 9,0 Q10,8 18,9 Q10,10 9,18 Q8,10 0,9Z" Fill="#DFA554" VerticalAlignment="Center"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,9,0,0">
+        <Border Background="{DynamicResource Gold}" Height="1" Width="30"/>
+        <TextBlock Text="A U T O   P R O X Y" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="11" Margin="10,0" Foreground="{DynamicResource Title}"/>
+        <Border Background="{DynamicResource Gold}" Height="1" Width="30"/>
+       </StackPanel>
+      </StackPanel>
+     </Grid>
+     <Grid VerticalAlignment="Bottom" Height="182">
+      <Path Data="M0,8 L5,4 L10,8 L5,12 Z M10,8 L47,8 M241,8 L278,8 M278,8 L283,4 L288,8 L283,12 Z" Stroke="{DynamicResource Gold}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Ellipse Width="153" Height="153" Stroke="{DynamicResource Gold}" Opacity=".7"/>
+      <Ellipse Width="130" Height="130" Stroke="{DynamicResource Gold}" Opacity=".42" Fill="{DynamicResource Face}"/>
+      <Canvas x:Name="Dial" Width="150" Height="150"/>
+      <Canvas Width="150" Height="150" RenderTransformOrigin=".5,.5">
+       <Canvas.RenderTransform><RotateTransform x:Name="SecondHand"/></Canvas.RenderTransform>
+       <Path Fill="{DynamicResource Gold}" Stroke="{DynamicResource Paper}" StrokeThickness="1.3" Data="M75,-6 L81,2 L75,12 L69,2Z"/>
+      </Canvas>
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+       <TextBlock Text="L O C A L" FontSize="10" FontFamily="Segoe UI" HorizontalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+       <TextBlock x:Name="LocalTime" FontFamily="Georgia" FontSize="32" Margin="0,4,0,6" HorizontalAlignment="Center" Foreground="{DynamicResource Title}"/>
+       <TextBlock x:Name="LocalDate" FontSize="11" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
+      </StackPanel>
+     </Grid>
+    </Grid>
+   </Border>
+   <Grid Grid.Column="1" Margin="30,0">
+    <Grid.RowDefinitions><RowDefinition Height="66"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid x:Name="TitleBar" Background="Transparent">
+     <Border Background="{DynamicResource Line}" Height="1" VerticalAlignment="Bottom"/>
+     <StackPanel Orientation="Horizontal">
+      <RadioButton x:Name="HomeTab" Style="{DynamicResource Tab}" IsChecked="True"><StackPanel Orientation="Horizontal"><TextBlock Style="{DynamicResource Glyph}" Text="&#xE9D2;" Margin="0,0,8,0"/><TextBlock Text="网络概览"/></StackPanel></RadioButton>
+      <RadioButton x:Name="LogTab" Style="{DynamicResource Tab}"><StackPanel Orientation="Horizontal"><TextBlock Style="{DynamicResource Glyph}" Text="&#xE81C;" Margin="0,0,8,0"/><TextBlock Text="事件记录"/></StackPanel></RadioButton>
+      <RadioButton x:Name="LookTab" Style="{DynamicResource Tab}"><StackPanel Orientation="Horizontal"><TextBlock Style="{DynamicResource Glyph}" Text="&#xE790;" Margin="0,0,8,0"/><TextBlock Text="外观"/></StackPanel></RadioButton>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <TextBlock x:Name="Demo" Text="离线预览" Style="{DynamicResource Hint}" Margin="0,0,12,0" Visibility="Collapsed"/>
+      <Button x:Name="Minimize" Style="{DynamicResource Quiet}" Content="&#xE921;" ToolTip="最小化"/>
+      <Button x:Name="HideMain" Style="{DynamicResource Quiet}" Content="&#xE8BB;" ToolTip="收回到气泡" Margin="10,0,0,0"/>
+     </StackPanel>
+    </Grid>
+    <Grid x:Name="Home" Grid.Row="1">
+     <Grid.RowDefinitions><RowDefinition Height="94"/><RowDefinition Height="272"/><RowDefinition Height="102"/><RowDefinition Height="94"/></Grid.RowDefinitions>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="245"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal">
+       <Grid Width="40" Height="40" Margin="0,0,12,0">
+        <Ellipse x:Name="StateBg" Opacity=".13"/>
+        <TextBlock x:Name="StateIcon" FontFamily="Segoe MDL2 Assets" FontSize="21" HorizontalAlignment="Center"/>
+       </Grid>
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="State" FontWeight="Bold" FontSize="19"/>
+        <TextBlock x:Name="Duration" Style="{DynamicResource Hint}" Margin="0,5,0,0" MaxWidth="190" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"/>
+       </StackPanel>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+       <StackPanel VerticalAlignment="Center" MaxWidth="246">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+         <TextBlock Style="{DynamicResource Glyph}" Text="&#xE774;" FontSize="13" Margin="0,0,5,0" Foreground="{DynamicResource Muted}"/>
+         <TextBlock x:Name="Location" TextTrimming="CharacterEllipsis" MaxWidth="224" FontSize="14" FontWeight="SemiBold"/>
+        </StackPanel>
+        <TextBlock x:Name="IP" HorizontalAlignment="Right" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,5,0,0" TextTrimming="CharacterEllipsis"/>
+       </StackPanel>
+       <Button x:Name="Privacy" Style="{DynamicResource Quiet}" Margin="7,0,0,0" ToolTip="隐藏出口 IP 和位置">
+        <Grid Width="18" Height="18">
+         <Path Stroke="{Binding Foreground, ElementName=Privacy}" StrokeThickness="1.35" StrokeLineJoin="Round" Data="M1,9 Q9,-2 17,9 Q9,20 1,9Z"/>
+         <Ellipse Width="5" Height="5" Stroke="{Binding Foreground, ElementName=Privacy}" StrokeThickness="1.35"/>
+         <Path x:Name="PrivacySlash" Stroke="{DynamicResource Accent}" StrokeThickness="1.7" Visibility="Collapsed" Data="M2,2 L16,16"/>
+        </Grid>
+       </Button>
+       <Button x:Name="CopyIP" Style="{DynamicResource Quiet}" Margin="1,0,0,0" ToolTip="复制出口 IP" Content="&#xE8C8;"/>
+      </StackPanel>
+     </Grid>
+     <Border Grid.Row="1" Style="{DynamicResource Panel}" Padding="20,15">
+      <Grid>
+       <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="139"/><RowDefinition/></Grid.RowDefinitions>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="102"/></Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+         <StackPanel Orientation="Horizontal">
+          <TextBlock Text="&#xE74B;" Style="{DynamicResource Glyph}" FontSize="13" Foreground="{DynamicResource Down}" Margin="0,0,6,0"/>
+          <TextBlock Text="下载" Style="{DynamicResource Hint}"/>
+         </StackPanel>
+         <StackPanel Orientation="Horizontal">
+          <TextBlock x:Name="DownSpeed" Style="{DynamicResource Value}" FontSize="32" Foreground="{DynamicResource Down}"/>
+          <TextBlock x:Name="DownUnit" Style="{DynamicResource Hint}" VerticalAlignment="Bottom" Margin="6,0,0,6"/>
+         </StackPanel>
+        </StackPanel>
+<StackPanel Grid.Column="1" VerticalAlignment="Center">
+         <StackPanel Orientation="Horizontal">
+          <TextBlock Text="&#xE74A;" Style="{DynamicResource Glyph}" FontSize="13" Foreground="{DynamicResource Up}" Margin="0,0,6,0"/>
+          <TextBlock Text="上传" Style="{DynamicResource Hint}"/>
+         </StackPanel>
+         <StackPanel Orientation="Horizontal">
+          <TextBlock x:Name="UpSpeed" Style="{DynamicResource Value}" FontSize="32" Foreground="{DynamicResource Up}"/>
+          <TextBlock x:Name="UpUnit" Style="{DynamicResource Hint}" VerticalAlignment="Bottom" Margin="6,0,0,6"/>
+         </StackPanel>
+        </StackPanel>
+        <Button Grid.Column="2" x:Name="Freeze" HorizontalAlignment="Right" ToolTip="定住图表查看数值，监测继续运行">
+         <StackPanel Orientation="Horizontal"><TextBlock x:Name="FreezeGlyph" Style="{DynamicResource Glyph}" FontSize="13" Text="&#xE769;" Margin="0,0,7,0"/><TextBlock x:Name="FreezeName" Text="时停"/></StackPanel>
+        </Button>
+       </Grid>
+       <Grid Grid.Row="1" Margin="1,9,1,8" x:Name="ChartBox" Background="Transparent">
+        <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+        <Path Grid.Row="0" Data="M0,0 H520" Stretch="Fill" Height="1" VerticalAlignment="Top" Stroke="{DynamicResource Line}" StrokeDashArray="4,4"/>
+<Path Grid.Row="1" Data="M0,0 H520" Stretch="Fill" Height="1" VerticalAlignment="Top" Stroke="{DynamicResource Line}" StrokeDashArray="4,4"/>
+<Path Grid.Row="2" Data="M0,0 H520" Stretch="Fill" Height="1" VerticalAlignment="Top" Stroke="{DynamicResource Line}" StrokeDashArray="4,4"/>
+<Path Grid.Row="3" Data="M0,0 H520" Stretch="Fill" Height="1" VerticalAlignment="Top" Stroke="{DynamicResource Line}" StrokeDashArray="4,4"/>
+        <Border Grid.Row="3" Height="1" VerticalAlignment="Bottom" Background="{DynamicResource Line}"/>
+        <Canvas x:Name="Plot" Grid.RowSpan="4" Width="520" Height="122">
+         <Path x:Name="DownArea"/><Path x:Name="UpArea"/>
+         <Path x:Name="DownLine" Stroke="{DynamicResource Down}" StrokeThickness="2.3" StrokeLineJoin="Round"/>
+         <Path x:Name="UpLine" Stroke="{DynamicResource Up}" StrokeThickness="2" StrokeLineJoin="Round"/>
+         <Ellipse x:Name="DownTip" Width="8" Height="8" Fill="{DynamicResource Down}" Stroke="{DynamicResource Surface}" StrokeThickness="1.5"/>
+         <Ellipse x:Name="UpTip" Width="7" Height="7" Fill="{DynamicResource Up}" Stroke="{DynamicResource Surface}" StrokeThickness="1.5"/>
+         <Grid x:Name="Cursor" Visibility="Collapsed" IsHitTestVisible="False" Width="1" Height="122" Background="{DynamicResource Muted}"/>
+         <Border x:Name="Sample" Visibility="Collapsed" IsHitTestVisible="False" Background="#F324304F" CornerRadius="9" Padding="10,7" Canvas.Top="8">
+          <TextBlock x:Name="Reading" Foreground="White" FontFamily="Segoe UI" FontSize="12" LineHeight="19"/>
+         </Border>
+        </Canvas>
+        <TextBlock x:Name="Empty" Grid.RowSpan="4" HorizontalAlignment="Center" Style="{DynamicResource Hint}"/>
+       </Grid>
+       <Grid Grid.Row="2" VerticalAlignment="Bottom">
+        <TextBlock x:Name="Peak" Style="{DynamicResource Hint}" Margin="0,0,135,0" TextTrimming="CharacterEllipsis"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+         <Button x:Name="Minute" FontSize="12" Padding="10,4" Content="60 秒"/>
+         <Button x:Name="Five" FontSize="12" Padding="10,4" Content="5 分钟" Margin="3,0,0,0"/>
+        </StackPanel>
+       </Grid>
+      </Grid>
+     </Border>
+     <Grid Grid.Row="2" Margin="4,0">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="1.18*"/></Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Height="52" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,0" Padding="0,0,0,0" ToolTip="包含握手，反映首次访问的等待时间">
+       <StackPanel VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE945;" Style="{DynamicResource Glyph}" Foreground="{DynamicResource Accent}" FontSize="14" Margin="0,0,7,0"/><TextBlock Text="新建连接" Style="{DynamicResource Hint}"/></StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,3,0,0"><TextBlock x:Name="Cold" Style="{DynamicResource Value}"/><TextBlock x:Name="ColdUnit" Style="{DynamicResource Hint}" VerticalAlignment="Bottom" Margin="5,0,0,3"/></StackPanel>
+       </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Height="52" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0" Padding="26,0,0,0" ToolTip="已连接后的往返延迟">
+       <StackPanel VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE895;" Style="{DynamicResource Glyph}" Foreground="{DynamicResource Accent}" FontSize="14" Margin="0,0,7,0"/><TextBlock Text="复用连接" Style="{DynamicResource Hint}"/></StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,3,0,0"><TextBlock x:Name="Warm" Style="{DynamicResource Value}"/><TextBlock x:Name="WarmUnit" Style="{DynamicResource Hint}" VerticalAlignment="Bottom" Margin="5,0,0,3"/></StackPanel>
+       </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Height="52" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0" Padding="26,0,0,0" ToolTip="本次气泡启动以来的代理流量合计">
+       <StackPanel VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" Style="{DynamicResource Glyph}" Foreground="{DynamicResource Accent}" FontSize="14" Margin="0,0,7,0"/><TextBlock Text="本次流量" Style="{DynamicResource Hint}"/></StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,3,0,0"><TextBlock x:Name="Total" Style="{DynamicResource Value}"/><TextBlock x:Name="TotalUnit" Style="{DynamicResource Hint}" VerticalAlignment="Bottom" Margin="5,0,0,3"/></StackPanel>
+       </StackPanel>
+      </Border>
+     </Grid>
+     <Grid Grid.Row="3" Margin="0,0,0,9">
+      <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource Line}"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+       <Button x:Name="Shield" Style="{DynamicResource Quiet}" FontSize="22" Content="&#xEA18;" ToolTip="断网保护开关" Margin="0,0,8,0"/>
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="Protection" FontSize="14" FontWeight="SemiBold"/>
+        <TextBlock x:Name="Check" Style="{DynamicResource Hint}" MaxWidth="323" TextTrimming="CharacterEllipsis" Margin="0,5,0,0"/>
+       </StackPanel>
+      </StackPanel>
+      <Button x:Name="Mode" HorizontalAlignment="Right" Padding="16,10" Background="{DynamicResource Primary}" Foreground="{DynamicResource OnPrimary}">
+       <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8AB;" Style="{DynamicResource Glyph}" Margin="0,0,9,0"/><TextBlock x:Name="ModeName" Text="切换到直连"/></StackPanel>
+      </Button>
+     </Grid>
+    </Grid>
+    <Grid x:Name="Log" Grid.Row="1" Visibility="Collapsed" Margin="0,26,0,26">
+     <Grid.RowDefinitions><RowDefinition Height="68"/><RowDefinition/></Grid.RowDefinitions>
+     <StackPanel>
+      <TextBlock Text="连接事件" FontSize="20" FontWeight="Bold"/>
+      <TextBlock Style="{DynamicResource Hint}" Text="仅保留本次运行的最近 100 条记录" Margin="0,7,0,0"/>
+     </StackPanel>
+     <Button x:Name="ClearLog" HorizontalAlignment="Right" Content="清空记录"/>
+     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel x:Name="Events"/>
+     </ScrollViewer>
+    </Grid>
+    <Grid x:Name="Look" Grid.Row="1" Visibility="Collapsed" Margin="0,26">
+     <StackPanel>
+      <Grid>
+       <TextBlock Text="外观设置" FontSize="20" FontWeight="Bold"/>
+       <Button x:Name="Reset" HorizontalAlignment="Right" Content="恢复默认"/>
+      </Grid>
+      <Grid Margin="0,25,0,20" Height="84">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Button Grid.Column="0" x:Name="Day" Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}" Margin="0,0,8,0" BorderThickness="2">
+        <StackPanel Orientation="Horizontal">
+         <Grid Width="94" Height="48">
+          <Border Background="#D9E7FF" CornerRadius="8"/>
+          <Ellipse Width="25" Height="25" Fill="#6473CB" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+          <StackPanel VerticalAlignment="Center" Margin="43,0,10,0"><Border Background="#6473CB" Height="4" CornerRadius="2"/><Border Background="#6473CB" Height="4" CornerRadius="2" Opacity=".5" Margin="0,7,12,0"/></StackPanel>
+         </Grid>
+         <TextBlock Text="晴空" FontSize="15" Margin="18,0,0,0"/>
+        </StackPanel>
+       </Button><Button Grid.Column="1" x:Name="Night" Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}" Margin="8,0,0,0" BorderThickness="2">
+        <StackPanel Orientation="Horizontal">
+         <Grid Width="94" Height="48">
+          <Border Background="#293349" CornerRadius="8"/>
+          <Ellipse Width="25" Height="25" Fill="#CBC1FA" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+          <StackPanel VerticalAlignment="Center" Margin="43,0,10,0"><Border Background="#CBC1FA" Height="4" CornerRadius="2"/><Border Background="#CBC1FA" Height="4" CornerRadius="2" Opacity=".5" Margin="0,7,12,0"/></StackPanel>
+         </Grid>
+         <TextBlock Text="月夜" FontSize="15" Margin="18,0,0,0"/>
+        </StackPanel>
+       </Button>
+      </Grid>
+      <Grid Height="64">
+       <Border Height="1" Background="{DynamicResource Line}" VerticalAlignment="Bottom"/>
+       <TextBlock Text="气泡大小" FontSize="14"/>
+       <TextBlock x:Name="SizeValue" HorizontalAlignment="Right" Foreground="{DynamicResource Muted}"/>
+       <Slider x:Name="Size" Minimum="64" Maximum="116" TickFrequency="2" IsSnapToTickEnabled="True" Width="265" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,63,0"/>
+      </Grid><Grid Height="64">
+       <Border Height="1" Background="{DynamicResource Line}" VerticalAlignment="Bottom"/>
+       <TextBlock Text="气泡不透明度" FontSize="14"/>
+       <TextBlock x:Name="OpacityValue" HorizontalAlignment="Right" Foreground="{DynamicResource Muted}"/>
+       <Slider x:Name="Opacity" Minimum="55" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Width="265" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,63,0"/>
+      </Grid><Grid Height="64">
+       <Border Height="1" Background="{DynamicResource Line}" VerticalAlignment="Bottom"/>
+       <TextBlock Text="悬停显示面板" FontSize="14"/>
+       <CheckBox x:Name="Hover" HorizontalAlignment="Right"/>
+      </Grid><Grid Height="64">
+       <Border Height="1" Background="{DynamicResource Line}" VerticalAlignment="Bottom"/>
+       <TextBlock Text="悬停放大与警报呼吸效果" FontSize="14"/>
+       <CheckBox x:Name="Motion" HorizontalAlignment="Right"/>
+      </Grid>
+      <TextBlock x:Name="SaveHint" Style="{DynamicResource Hint}" Text="更改自动保存到本机" Margin="0,24,0,0"/>
+     </StackPanel>
+     <TextBlock x:Name="Version" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{DynamicResource Hint}"/>
+    </Grid>
+   </Grid>
+  </Grid>
+ </Border>
+ </Viewbox>
+</Window>
